@@ -3,7 +3,7 @@ FInal work description in  the [final_project_description.md](final_project_desc
 
 Student info:
 - Full name: Andre Miranda Mendoza
-- e-mail:
+- e-mail: andre.miranda.m@uni.pe
 - Grupo: MAESTRIA CICLO III - MLOPS
 
 ## Project Name: [Steel Plates Faults Classifier API]
