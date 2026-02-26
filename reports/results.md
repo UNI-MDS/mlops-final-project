@@ -33,3 +33,19 @@ Response:
 ```json
 {"prediction":0}
 ```
+
+---
+
+### Pull Request Submission
+
+Pull request created against UNI-MDS main branch.
+
+![Pull Request](../resources/images/3_GitHub_PR_UNI-MDS.png)
+
+---
+
+### Repository Network Graph
+
+Branch development history showing commits for data preparation, training and serving workflow.
+
+![Network Graph](../resources/images/4_GitHub_Network.png)
