@@ -2,9 +2,9 @@
 FInal work description in  the [final_project_description.md](final_project_description.md) file.
 
 Student info:
-- Full name:
-- e-mail:
-- Grupo: 
+- Full name: Manuel Rengifo
+- e-mail: manuel.rengifo.c@uni.pe
+- Grupo: G2
 
 ## Project Name: [Insert Your Project Title Here]
 
