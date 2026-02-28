@@ -1,17 +1,54 @@
-# MLOps Introduction: Final Project
-FInal work description in  the [final_project_description.md](final_project_description.md) file.
+# Proyecto Final MLOps – Clasificador de SMS Spam
 
-Student info:
-- Full name:
-- e-mail:
-- Grupo: 
+## Información del Estudiante
+- **Nombre completo:** Renzo Abel Humpire Poma
+- **Correo institucional:** renzo.humpire.p@uni.pe
 
-## Project Name: [Insert Your Project Title Here]
+---
 
-Put here the description, implementation doc, info, results, etc about your work.
-You can also use links/reference to other documents/files form this repository or outside resources.
+## Descripción General
+Este proyecto implementa un flujo completo de Machine Learning siguiendo los principios de **MLOps**, desde la preparación de datos hasta el despliegue de un modelo mediante una API REST.
 
-Remarks: feel free to modify this file for documentation 
-TODO:
-...
+El objetivo es construir un modelo de clasificación de texto que permita identificar mensajes SMS como **spam** o **ham** (no spam), realizando inferencias en tiempo real.
 
+---
+
+## Definición del Problema
+Los mensajes SMS no deseados (spam) representan un problema frecuente en la comunicación digital.  
+El propósito de este proyecto es desarrollar un modelo de aprendizaje automático que clasifique mensajes SMS de forma automática y confiable.
+
+---
+
+## Conjunto de Datos
+- Dataset: **SMS Spam Collection**
+- Archivo original: `data/raw/spam.csv`
+- Variable objetivo:
+  - `spam`: mensajes no deseados
+  - `ham`: mensajes legítimos
+
+---
+
+## Estructura del Proyecto
+
+mlops-final-project/
+│
+├── data/
+│ ├── raw/
+│ │ └── spam.csv
+│ └── features/
+│ ├── train.csv
+│ └── test.csv
+│
+├── models/
+│ └── spam_classifier.joblib
+│
+├── reports/
+│ └── metrics.txt
+│
+├── src/
+│ ├── data_preparation.py
+│ ├── train.py
+│ └── serving.py
+│
+├── requirements.txt
+└── README.md
