@@ -1,78 +1,147 @@
-# MLOps Introduction: Final Project Description
+# MLOps: Proyecto Final
 
-## Overview
-The final project for the "Introduction to MLOps" course consists of comprehensive tasks covering Machine Learning model development and serving.
+## A) Definición del problema (Problem Definition)
 
-Expected results:
-- Required: your Github repository containing your code, reports, datasets, etc.
-- Optional: external documents/files.
-You can use this project structure/repo to kick off your work. You could even fork it to simplify that process. Feel free to modify that project structure and create/rename folder/files.
+### Caso de uso (AI/ML Use Case)
+Este proyecto implementa un caso de **clasificación binaria supervisada** cuyo objetivo es **predecir si un tumor es maligno o benigno** a partir de **30 características numéricas** calculadas sobre imágenes de núcleos celulares (Breast Cancer Wisconsin - Diagnostic).  
+El modelo entrenado se expone mediante una **API REST** para realizar inferencias.
 
-### Goals
-* **Adhere to the ML Lifecycle:** Use the standard ML lifecycle as a continuous reference for all activities.
-* **Software Skills:** Apply essential software development knowledge (version control, modularity) to the ML lifecycle.
-* **ML Engineering skills:** Implement ML engineering practices for development, deployment, and serving.
-* **MLOps Adoption:** Apply and integrate core MLOps concepts throughout the project.
+### Contexto, objetivo y beneficios
+En contextos reales, modelos de clasificación pueden apoyar el análisis y priorización de casos (**no reemplazan el diagnóstico clínico**).  
+En este trabajo (enfoque académico), el objetivo es demostrar el ciclo de vida completo de un sistema de ML con prácticas de MLOps: **adquisición de datos, preparación, entrenamiento, evaluación con métricas, serialización del modelo y despliegue para inferencia**.
 
+**Resultado esperado:** recibir un conjunto de *features* y devolver una **predicción de clase** (malignant/benign) junto con **probabilidades** consumibles por API.
 
-## Final Work Definition
-This final work cover the main stages/phases of the ML lifecycle:
+### Restricciones y supuestos
+- El dataset es público y de tamaño limitado; el desempeño está acotado por la muestra.
+- El proyecto no busca uso clínico real, sino evidenciar competencias de ML/MLOps a nivel académico.
+- La selección del modelo se basa en métricas sobre un split **train/test** reproducible.
 
-<img src="resources/images/machine_learning_lifecycle.png" alt="ML Lifecycle" height="210">
+### Métrica de éxito (Success Metric)
+- **Métrica principal:** **ROC-AUC** (mayor es mejor).
+- **Métricas complementarias:** **F1**, **Recall por clase** (malignant y benign) y **Accuracy**.
+- **Criterio de éxito (alto nivel):** obtener un ROC-AUC alto y evidenciar evaluación reproducible; reportar desempeño por clase considerando el mapeo:
+  - **0 = malignant**
+  - **1 = benign**
 
-The following sections detail the requirements and steps for the final project:
+---
 
-### A) Problem Definition
-* **Define an AI/ML Use Case:** Identify a specific problem that can be solved via ML/AI models.
-    * Describe the problem context, constraints, goals, benefits, and expected results.
-    * **Optional:** Define high-level success metrics (i.e., what results must be achieved to consider the ML solution a success).
-* **Data Acquisition:** Identify, define, describe, and analyze your raw dataset(s).
-### B) Project Preparation
-- Create a **public GitHub repository** in your account. 
-    * Suggested naming: `uni_mds_ciclo3_ml_project`.
-    * You could also fork this [repo](https://github.com/UNI-MDS/mlops-final-project)
-- Clone your repository locally for development.
-- Establish a project structure.
-- Work within a dedicated **new branch**.
+## B) Data Acquisition (Adquisición de datos)
 
-### C) ML Experimentation
-* Recomended folders to be used: `notebooks`, `experiments`
-* **Execution:** Conduct experiments via Jupyter Notebooks and/or Python scripts.
-* **Data Preparation:** Apply data transformations (if needed) to generate your training dataset.
-* **Model Selection:** Choose and train your ML models.
-* **Evaluation:** Analyze and evaluate the performance results.
-* **Model Selection:** Identify your "champion" (best) model.
-* **Optional:** Use **MLflow** to track and register your experiments.
-* **Expected Result:** notebooks and/or results (plots, images, docs, metrics, etc) about your experiments and evaluations. You can  also put your results in the `reports` folder.
-### D) ML Development Activities
-* **Data Preparation:**
-    * Save your raw dataset in a structured directory (e.g., `/data/raw/`).
-    * Implement transformations in a modular Python script (e.g., `src/data_preparation.py`).
-    * *Note: If transformations are not required, provide a justification using graphics or analysis.*
-    * Describe the features (variables) of the final training dataset.
-    * **Expected Result:** A final training dataset saved in a designated folder (e.g., `/data/training/` or `/data/features/`).
-* **Model Training Implementation:**
-    * Implement training logic in a Python script (e.g., `src/train.py`).
-    * Include **model serialization** (saving the model in `.pkl`, `.joblib`, or other standard formats).
-    * **Expected Result:** A serialized trained model saved in a folder (e.g., `/models/<model_name>.pkl`).
-* **Model Registry (Optional):**
-    * Register your model in a registry, such as **MLflow Model Registry**.
+### 1) Identificar (fuente del dataset)
+Para este proyecto se utiliza el dataset público **Breast Cancer Wisconsin (Diagnostic)** provisto por **scikit-learn**, accesible mediante `sklearn.datasets.load_breast_cancer`.
 
-### E) Model Deployment & Serving
-* **Model Serving Strategy:** Implement one of the following two approaches:
-    1.  **Web/REST API:** Use the **Flask** or **FastAPI** library. (Example filename: `src/serving.py`).
-    2.  **MLflow Serving:** Serve the model locally using the `mlflow models serve` command.
-* **Model Inference:**
-    * Launch your model API from the previous step.
-    * **Perform Predictions:** Use a REST client (`curl`, a Python script, `Postman`, etc) to request predictions by passing inputs to your API.
-    * Document/register your results in report. You could use the `reports` folder or even use the `README.md` file.
-    * **Expected Result:** Successful generation of prediction values (class, label, or numerical output).
+### 2) Definir (qué es el dataset y qué representa)
+- **Tipo de problema:** Clasificación binaria (0/1).
+- **Unidad de análisis:** 1 observación corresponde a un caso/paciente (según definición del dataset).
+- **Objetivo (target):** `target`, con mapeo:
+  - 0 = malignant
+  - 1 = benign
+- **Entradas (features):** 30 variables numéricas (medidas “mean”, “error” y “worst”).
 
-### F) Delivery:
-* Use the `README.md` file as a initial/centralized point to document/describe your work. You can also create other files and refer them via links.
-  * You can also create/send additional files if needed.
-  * Try to collect images, tables, reports and other resources to show your results.
-* When your work is done in your Git branch you should create a Pull Request (PR) to merge your work into `main` branch.
-* In that way, The final project (python code, reports, docs, datasets, etc) should be in the `main` branch.
-* The optional items will be considered to gain extra points in the evaluation.
-* Use the provided Google form to submit your work (essentially giving your Github repo URL link).
+### 3) Describir (estructura y variables)
+- **N features:** 30
+- **Features:**
+  - mean radius, mean texture, mean perimeter, mean area, mean smoothness,
+  mean compactness, mean concavity, mean concave points, mean symmetry, mean fractal dimension,
+  radius error, texture error, perimeter error, area error, smoothness error,
+  compactness error, concavity error, concave points error, symmetry error, fractal dimension error,
+  worst radius, worst texture, worst perimeter, worst area, worst smoothness,
+  worst compactness, worst concavity, worst concave points, worst symmetry, worst fractal dimension
+- **Target:** `target` (0=malignant, 1=benign)
+
+### 4) Adquirir y almacenar (raw → processed)
+La adquisición del dataset se realiza desde scikit-learn y se exporta a un archivo CSV en la carpeta `data/raw/`. Posteriormente, se genera un dataset de entrenamiento en la carpeta `data/training/` como resultado del proceso de preparación de datos.
+
+Artefactos generados dentro del repositorio:
+- **Dataset raw:** `data/raw/breast_cancer.csv` *(o el nombre real que uses en tu pipeline)*
+- **Dataset de entrenamiento (processed):** `data/training/processed.csv`
+
+### 5) Analizar (análisis básico del dataset raw)
+Se consideran controles básicos (data quality checks):
+- Dimensión del dataset (filas/columnas)
+- Valores faltantes (nulos)
+- Duplicados
+- Tipos de datos esperados (numéricos)
+- Consistencia del target y features esperadas
+
+---
+
+## C) ML Experimentation (Experimentación y Evaluación)
+
+La experimentación, evaluación y selección del modelo campeón se documenta en el notebook (Google Colab):
+- **Notebook (Colab):** https://colab.research.google.com/drive/11Y0YkhtecAujJ93O5f8p4khgKV7yb9fw
+
+### Evidencias incluidas en el notebook
+- Ejecución de experimentos en Jupyter Notebook.
+- Data Preparation con diagnóstico (nulos, duplicados, outliers y correlación) y justificación de tratamiento.
+- Comparación de modelos (baseline y candidatos).
+- Evaluación con métricas:
+  - ROC-AUC (principal)
+  - F1, Recall por clase (malignant/benign), Accuracy
+- Soporte con:
+  - Curva ROC
+  - Matriz de confusión
+  - classification_report
+
+### Modelo campeón (Champion)
+- **Modelo:** LogisticRegression + StandardScaler
+- **Test size:** 0.20
+- **random_state:** 42
+- **threshold:** 0.50
+- **Resultados (test):**
+  - ROC-AUC: 0.9953703703703703
+  - F1: 0.9861111111111112
+  - Recall (benign=1): 0.9861111111111112
+  - Recall (malignant=0): 0.9761904761904762
+  - Accuracy: 0.9824561403508771
+
+---
+
+## D) ML Development (Desarrollo del modelo)
+
+### Preparación de datos
+- Export `raw` a `data/raw/`
+- Construcción de dataset de entrenamiento en `data/training/processed.csv`
+- Separación reproducible train/test (test_size=0.2, random_state=42)
+- Estandarización con StandardScaler (para el modelo lineal)
+
+### Entrenamiento y serialización
+- Entrenamiento en `src/train.py`
+- Serialización del modelo en `models/model.joblib`
+- Lógica de inferencia en `src/predict.py`
+- Tests en `tests/test_predict.py`
+
+---
+
+## E) Serving (Despliegue/Servicio)
+
+Se implementa un servicio local vía API REST (Flask) en `src/serving.py`.
+
+### Endpoint: /predict
+- **Input:** JSON con las 30 features (nombres exactos)
+- **Output:** clase predicha y probabilidades (benign/malignant), manteniendo el mapeo 0/1
+
+---
+
+## F) Conclusiones, limitaciones y mejoras futuras
+
+### Conclusiones
+- Se construyó un flujo end-to-end reproducible (data → train → evaluate → serialize → serve).
+- LogisticRegression + StandardScaler logró desempeño sobresaliente (ROC-AUC ~0.995) con buena sensibilidad para la clase malignant.
+
+### Limitaciones
+- Dataset académico y público: no representa variabilidad clínica real.
+- No se incluye monitoreo de drift ni validación externa (poblaciones/hospitales distintos).
+- Serving local: no se implementa despliegue productivo (Docker/Cloud) ni CI/CD.
+
+### Mejoras futuras
+- MLflow para tracking de experimentos y model registry.
+- Docker + CI/CD (GitHub Actions) para automatizar tests/build/deploy.
+- Validación de schema de entrada (pydantic) y manejo robusto de errores.
+- Monitoreo de latencia, tasa de errores y drift (data/model).
+
+### Lecciones aprendidas
+- La documentación y trazabilidad del pipeline es clave para reproducibilidad.
+- Mantener consistente el mapeo de clases (0/1) evita errores en inferencia y métricas.
+- Separar lógica de predicción del serving facilita testing y mantenimiento.
